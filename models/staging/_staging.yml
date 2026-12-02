@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: stg_claims
+    description: One row per claim, typed and standardized.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_members'), field: member_id}}
+      - name: provider_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_providers'), field: provider_id}}
+      - name: claim_status
+        data_tests:
+          - accepted_values: {arguments: {values: [PAID, DENIED, PENDING]}}
+  - name: stg_members
+    columns:
+      - name: member_id
+        data_tests: [unique, not_null]
+  - name: stg_providers
+    columns:
+      - name: provider_id
+        data_tests: [unique, not_null]
