@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: dim_member_plan_scd2
+    description: Member plan history as a Type 2 SCD (valid_from inclusive, valid_to exclusive).
+    columns:
+      - name: member_plan_sk
+        data_tests: [unique, not_null]
+  - name: fct_claims
+    description: Claim-grain fact joined point-in-time to the member's plan.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: member_plan_sk
+        description: Null only if the claim predates the member's first plan record.
+  - name: mart_plan_month_kpis
+    description: Plan x month KPIs consumed by BI dashboards. Single source for denial and in-network rates.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [plan_code, service_month]}
+    columns:
+      - name: denial_rate
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: scd2_closes_previous_period_and_ignores_noop_changes
+    model: dim_member_plan_scd2
+    given:
+      - input: ref('stg_member_plan_history')
+        rows:
+          - {member_id: M1, plan_code: GOLD,   changed_at: 2026-01-01}
+          - {member_id: M1, plan_code: GOLD,   changed_at: 2026-02-01}
+          - {member_id: M1, plan_code: SILVER, changed_at: 2026-03-01}
+    expect:
+      rows:
+        - {member_id: M1, plan_code: GOLD,   valid_from: 2026-01-01, valid_to: 2026-03-01, is_current: false}
+        - {member_id: M1, plan_code: SILVER, valid_from: 2026-03-01, valid_to: null,       is_current: true}
