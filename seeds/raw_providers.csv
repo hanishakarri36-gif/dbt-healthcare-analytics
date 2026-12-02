@@ -1,0 +1,31 @@
+provider_id,specialty,network_status
+P0001,Primary Care,OUT
+P0002,Radiology,IN
+P0003,Orthopedics,OUT
+P0004,Pharmacy,OUT
+P0005,Orthopedics,IN
+P0006,Primary Care,IN
+P0007,Pharmacy,IN
+P0008,Orthopedics,OUT
+P0009,Cardiology,IN
+P0010,Orthopedics,IN
+P0011,Radiology,OUT
+P0012,Orthopedics,IN
+P0013,Pharmacy,IN
+P0014,Orthopedics,IN
+P0015,Cardiology,IN
+P0016,Cardiology,OUT
+P0017,Orthopedics,IN
+P0018,Pharmacy,OUT
+P0019,Pharmacy,IN
+P0020,Cardiology,IN
+P0021,Radiology,OUT
+P0022,Cardiology,IN
+P0023,Orthopedics,IN
+P0024,Primary Care,IN
+P0025,Orthopedics,IN
+P0026,Orthopedics,IN
+P0027,Radiology,OUT
+P0028,Orthopedics,IN
+P0029,Orthopedics,IN
+P0030,Radiology,IN

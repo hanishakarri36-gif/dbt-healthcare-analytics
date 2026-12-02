@@ -1,0 +1,10 @@
+version: 2
+seeds:
+  - name: raw_claims
+    description: Synthetic claims landing table (stand-in for an ingestion tool's output).
+  - name: raw_members
+    description: Synthetic members.
+  - name: raw_providers
+    description: Synthetic providers.
+  - name: raw_member_plan_history
+    description: Synthetic plan enrollment changes used to build the SCD2 dimension.
