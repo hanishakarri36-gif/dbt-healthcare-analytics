@@ -1,0 +1,8 @@
+# Local, file-based warehouse. No credentials required.
+healthcare_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'healthcare.duckdb') }}"
+      threads: 4
